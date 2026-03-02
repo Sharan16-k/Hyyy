@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Deepa ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            transition: background 1s ease-in-out;
+        }
+
+        /* FIRST SLIDE BACKGROUND */
+        .intro-bg {
+            background: linear-gradient(135deg, #ff4e8a, #ff9a9e, #ff1e56);
+            color: white;
+        }
+
+        /* IMAGE SLIDE BACKGROUND */
+        .photo-bg {
+            background-color: white;
+            color: black;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h1 {
+            font-size: 28px;
+            width: 90%;
+            line-height: 1.6;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            background: #ff4e8a;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="intro-bg">
+
+    <audio id="bgMusic" loop>
+        <source src="song4.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- INTRO -->
+    <div id="intro" class="overlay">
+        <h1>Innikku unakaga oru chinna surprise iruku Deepu… 💖</h1>
+        <button onclick="start()">Open When Ready</button>
+    </div>
+
+    <!-- MESSAGE SECTION -->
+    <div id="messageBox" class="overlay hidden">
+        <h1 id="text"></h1>
+        <button id="nextBtn" onclick="nextMessage()">Innu iruku...</button>
+    </div>
+
+    <script>
+        const messages = [
+            "Hyyy Deepu... 💖",
+            "You are the finest thing ever to happen in my life d...🥹",
+            "Unna enaku avloooooo pudikum Deepa...🫂🫂",
+            "Nee na enaku uyir d ❤️",
+            "En life la evlo perusa achieve pannalum...",
+            "Evlo top la ponalum...",
+            "Athu ellamae nee iruntha mattum dhaan meaningful aa irukum 💕",
+            "You are the most beautiful soul and girl ever I have seen...😍",
+            "Summa la sollala ❤️",
+            "Evlo thooram venalum polam...",
+            "Enga venalum polam...",
+            "But kadaisi varaikum onnavae polam Deepa 💞",
+            "Deepa Dharshini... ❤️",
+            "Happy Birthday My Love 🎂💕"
+        ];
+
+        const images = [
+            "photo1.jpg",
+            "photo2.jpg",
+            "photo3.jpg",
+            "photo4.jpg",
+            "photo5.jpg",
+            "photo6.jpg",
+            "photo7.jpg",
+            "photo8.jpg",
+            "photo9.jpg",
+            "photo10.jpg",
+            "photo11.jpg",
+            "photo12.jpg",
+            "photo13.jpg",
+            "photo14.jpg"
+        ];
+
+        let index = 0;
+
+        document.addEventListener("click", function () {
+            const music = document.getElementById("bgMusic");
+            music.currentTime = 156;
+            music.play();
+        }, { once: true });
+
+        function start() {
+            document.getElementById("intro").classList.add("hidden");
+            document.getElementById("messageBox").classList.remove("hidden");
+
+            // Change background to white for photo slides
+            document.body.classList.remove("intro-bg");
+            document.body.classList.add("photo-bg");
+
+            showMessage();
+        }
+
+        function showMessage() {
+            document.getElementById("text").innerHTML = messages[index];
+            document.body.style.backgroundImage = `url('${images[index]}')`;
+        }
+
+        function nextMessage() {
+            index++;
+            if (index < messages.length) {
+                showMessage();
+            } else {
+                document.getElementById("nextBtn").style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
